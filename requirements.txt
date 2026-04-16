@@ -1,0 +1,10 @@
+pydantic>=2.0.0
+pydantic-settings
+python-dotenv
+llama-index
+llama-index-llms-ollama
+llama-index-llms-gemini
+google-generativeai
+mcp-sdk-py
+azure-functions
+pandas
