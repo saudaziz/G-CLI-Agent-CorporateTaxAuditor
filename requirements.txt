@@ -4,7 +4,9 @@ python-dotenv
 llama-index
 llama-index-llms-ollama
 llama-index-llms-gemini
+llama-index-embeddings-gemini
+llama-index-embeddings-huggingface
 google-generativeai
-mcp-sdk-py
+mcp
 azure-functions
 pandas

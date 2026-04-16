@@ -1,4 +1,4 @@
-# Nexus Auditor - Americas Tax Technology Group (ATTG)
+# Nexus Auditor - Tax Audit Group
 
 The Nexus Auditor is an Agentic AI system designed to automate the cross-referencing of legacy ERP financial data with SALT (State and Local Tax) Policy documentation to determine Tax Nexus for various jurisdictions.
 
@@ -22,7 +22,16 @@ The Nexus Auditor is an Agentic AI system designed to automate the cross-referen
 From the project root:
 ```bash
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+
+# Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+
+# Windows (CMD):
+.\venv\Scripts\activate.bat
+
+# Unix/macOS:
+source venv/bin/activate
+
 pip install -r requirements.txt
 ```
 
@@ -58,9 +67,9 @@ npm run build
 ```
 
 ### 2. Run a Nexus Audit
-You can run the Orchestrator directly to test the flow:
+You can run the Orchestrator directly to test the flow from the **project root**:
 ```bash
-# Ensure your venv is active
+# Ensure your venv is active and you are in the project root
 python -m src.agents.orchestrator
 ```
 
@@ -84,4 +93,4 @@ Then send a POST request to `http://localhost:7071/api/audit_task`:
 - **src/tools/mcp/src/index.ts**: Contains the simulated legacy sales data.
 
 ---
-*Developed for ATTG Tax Technology Group*
+*Developed for Tax Audit Group*

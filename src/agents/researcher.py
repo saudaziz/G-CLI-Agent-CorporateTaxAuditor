@@ -2,14 +2,45 @@ import asyncio
 import json
 import os
 from typing import Dict, Any
-from llama_index.core import VectorStoreIndex, SimpleDirectoryReader
+from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, Settings
+from llama_index.core.llms.mock import MockLLM
+from llama_index.core.embeddings.mock_embed_model import MockEmbedding
+from llama_index.llms.ollama import Ollama
+from llama_index.llms.gemini import Gemini
 from src.logic.models import SalesRecord, NexusThreshold, NexusAuditTask
-from src.logic.env import settings
+from src.logic.env import settings, get_llm_config
 
 class ResearcherAgent:
-    def __init__(self):
+    def __init__(self, test_mode: bool = False):
+        self._setup_llm(test_mode)
         self.policy_index = None
         self._load_policy()
+
+    def _setup_llm(self, test_mode: bool = False):
+        if test_mode:
+            Settings.llm = MockLLM()
+            Settings.embed_model = MockEmbedding(embed_dim=768)
+            return
+
+        config = get_llm_config()
+        if config["provider"] == "ollama":
+            Settings.llm = Ollama(model=config["model"], base_url=config["base_url"])
+            Settings.embed_model = "local:BAAI/bge-small-en-v1.5"
+        else:
+            api_key = config.get("api_key")
+            if not api_key or "your_google_api_key" in api_key:
+                print("Warning: Invalid Gemini API key. Falling back to MockLLM for testing.")
+                Settings.llm = MockLLM()
+                Settings.embed_model = MockEmbedding(embed_dim=768)
+            else:
+                try:
+                    Settings.llm = Gemini(model="models/gemini-1.5-flash", api_key=api_key)
+                    from llama_index.embeddings.gemini import GeminiEmbedding
+                    Settings.embed_model = GeminiEmbedding(model_name="models/text-embedding-004", api_key=api_key)
+                except Exception as e:
+                    print(f"Error initializing Gemini: {e}. Falling back to MockLLM.")
+                    Settings.llm = MockLLM()
+                    Settings.embed_model = MockEmbedding(embed_dim=768)
 
     def _load_policy(self):
         # Ensure data directory exists

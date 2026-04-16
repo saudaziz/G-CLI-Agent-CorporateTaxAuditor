@@ -1,0 +1,23 @@
+
+                SALT POLICY - NEXUS THRESHOLDS
+                
+                State: California (CA)
+                Economic Nexus Volume Threshold: $500,000
+                Transaction Threshold: 0 transactions (not applicable)
+                Citation: CA Rev. & Tax. Code § 23101
+                
+                State: New York (NY)
+                Economic Nexus Volume Threshold: $500,000
+                Transaction Threshold: 100 transactions
+                Citation: NY Tax Law § 1101(b)(8)
+                
+                State: Texas (TX)
+                Economic Nexus Volume Threshold: $500,000
+                Transaction Threshold: 0 transactions (not applicable)
+                Citation: TX Tax Code § 151.0107
+                
+                State: Georgia (GA)
+                Economic Nexus Volume Threshold: $100,000
+                Transaction Threshold: 200 transactions
+                Citation: GA Code § 48-8-2
+                
