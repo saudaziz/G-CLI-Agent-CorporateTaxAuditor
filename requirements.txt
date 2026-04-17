@@ -10,3 +10,5 @@ google-generativeai
 mcp
 azure-functions
 pandas
+pytest
+pytest-asyncio
