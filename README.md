@@ -54,6 +54,8 @@ npm run build
    - Set `LLM_PROVIDER` to `gemini` or `ollama`.
    - Add your `GOOGLE_API_KEY` if using Gemini.
    - Verify `OLLAMA_BASE_URL` if using Ollama.
+   - Optionally set `FUNCTION_API_KEY` to protect the Azure Function endpoint.
+   - Optionally set `LOG_LEVEL=DEBUG` to enable debug logging.
 
 ---
 

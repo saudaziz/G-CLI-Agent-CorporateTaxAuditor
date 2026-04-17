@@ -65,6 +65,11 @@ def test_executor_no_nexus():
     assert report.determination.is_nexus_triggered is False
     assert "**Nexus Triggered:** NO" in report.report_md
 
+def test_executor_missing_keys():
+    executor = ExecutorAgent()
+    with pytest.raises(ValueError):
+        executor.execute({"sales_data": SalesRecord(zip_code="10001", sales_volume=1000, transaction_count=1, status="Found", timestamp="now")})
+
 @pytest.mark.asyncio
 async def test_orchestrator_integration():
     orchestrator = NexusOrchestrator()
@@ -73,3 +78,9 @@ async def test_orchestrator_integration():
     report = await orchestrator.run_audit("60601", "CA")
     assert report.determination.sales_data.zip_code == "60601"
     assert "Nexus Determination Report" in report.report_md
+
+@pytest.mark.asyncio
+async def test_orchestrator_invalid_input():
+    orchestrator = NexusOrchestrator()
+    with pytest.raises(ValueError):
+        await orchestrator.run_audit("", "CA")
