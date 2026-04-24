@@ -126,4 +126,4 @@ Sales volume of $500,000.00 meets or exceeds the threshold of $500,000.00.
 - **src/tools/mcp/src/index.ts**: Contains the simulated legacy sales data.
 
 ---
-*Developed for Tax Audit Group*
+
